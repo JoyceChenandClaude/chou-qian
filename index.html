@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8eee2">
+  <title>一签一缘 · 易经六十四卦</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    :root {
+      --paper: #fbf4e9; --paper-deep: #f3e4d3; --ink: #553522;
+      --muted: #96735d; --red: #b94f3c; --red-dark: #913b2e;
+      --gold: #c99b60; --line: #e6c9a8; --white: rgba(255,255,255,.68);
+      --shadow: 0 12px 32px rgba(111,69,43,.10);
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--paper); }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(ellipse at 8% 12%, rgba(255,255,255,.85), transparent 34%),
+        radial-gradient(ellipse at 94% 78%, rgba(232,190,166,.24), transparent 30%),
+        linear-gradient(145deg, #fcf7ee 0%, #f8ecdf 52%, #f4e5d8 100%);
+      overflow-x: hidden;
+    }
+    body::before, body::after {
+      content: "✿"; position: fixed; z-index: 0; pointer-events: none;
+      color: rgba(190,92,76,.12); font-size: 150px; line-height: 1;
+    }
+    body::before { top: 18px; right: -22px; transform: rotate(18deg); }
+    body::after { bottom: 12px; left: -35px; font-size: 190px; }
+    .page { position: relative; z-index: 1; width: min(100% - 28px, 980px); margin: 0 auto; padding: 28px 0 34px; }
+    header { text-align: center; padding: 10px 8px 22px; }
+    .seal { display: inline-grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--gold); border-radius: 50%; color: var(--red); font-size: 23px; margin-bottom: 8px; background: rgba(255,255,255,.45); }
+    h1 { margin: 0; font-size: clamp(27px, 6vw, 40px); letter-spacing: .16em; font-weight: 700; }
+    .subtitle { margin: 9px 0 0; color: var(--muted); font-size: 13px; letter-spacing: .22em; }
+    .layout { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: 18px; align-items: stretch; }
+    .panel { border: 1px solid rgba(201,155,96,.58); border-radius: 22px; background: var(--white); box-shadow: var(--shadow); backdrop-filter: blur(5px); }
+    .draw-panel { min-height: 470px; padding: 28px 22px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+    .yin-yang { width: 94px; height: 94px; border-radius: 50%; border: 2px solid var(--gold); display: grid; place-items: center; color: var(--red); font-size: 54px; line-height: 1; margin-bottom: 18px; background: #fff8ef; box-shadow: inset 0 0 0 6px rgba(201,155,96,.10); }
+    .jar { width: 154px; height: 164px; position: relative; margin: 0 auto 20px; }
+    .sticks { position: absolute; left: 50%; top: 0; transform: translateX(-50%); display: flex; align-items: flex-end; gap: 5px; height: 100px; }
+    .stick { width: 12px; height: 83px; border-radius: 7px 7px 2px 2px; background: linear-gradient(90deg,#c58a54,#f0c98f,#b97845); border: 1px solid rgba(125,74,40,.22); transform: rotate(var(--r)); transform-origin: bottom; }
+    .stick:nth-child(2), .stick:nth-child(6) { height: 94px; }
+    .stick:nth-child(3), .stick:nth-child(5) { height: 105px; }
+    .stick:nth-child(4) { height: 116px; background: linear-gradient(90deg,#b94f3c,#e99b73,#a63f31); }
+    .jar-body { position: absolute; bottom: 0; left: 10px; width: 134px; height: 83px; border-radius: 13px 13px 27px 27px; background: linear-gradient(90deg,#8c4930,#bd7950 45%,#8b452f); border: 3px solid #d6a76d; box-shadow: inset 0 8px 0 rgba(255,220,165,.16), 0 9px 13px rgba(93,53,31,.16); }
+    .jar-body::before { content: ""; position: absolute; top: 10px; left: -5px; right: -5px; height: 8px; border-radius: 6px; background: #e5bd7e; border: 1px solid #a76c42; }
+    .jar-mark { position: absolute; inset: 22px 0 auto; color: #f8dfb4; font-size: 25px; }
+    .hint { color: var(--muted); font-size: 14px; line-height: 1.8; max-width: 260px; margin: 0 auto 18px; }
+    button { appearance: none; border: 0; cursor: pointer; font: inherit; }
+    .primary { width: min(100%, 260px); border-radius: 999px; padding: 14px 22px; color: #fffaf2; font-size: 17px; font-weight: 650; letter-spacing: .12em; background: linear-gradient(135deg,#c9654d,#a83f32); box-shadow: 0 5px 0 #873629, 0 10px 18px rgba(160,65,49,.18); transition: transform .15s, filter .15s; }
+    .primary:active { transform: translateY(3px); box-shadow: 0 2px 0 #873629, 0 5px 12px rgba(160,65,49,.16); }
+    .primary:focus-visible, .secondary:focus-visible { outline: 3px solid #d6a76d; outline-offset: 3px; }
+    .result-panel { padding: 25px clamp(18px, 4vw, 34px) 24px; min-height: 470px; display: flex; flex-direction: column; }
+    .ribbon { align-self: center; background: var(--red); color: #fff7ed; border: 1px solid #d69c68; border-radius: 999px; padding: 7px 25px; font-size: 14px; letter-spacing: .18em; box-shadow: 0 3px 0 rgba(133,57,42,.13); }
+    .empty { flex: 1; display: grid; place-items: center; text-align: center; color: #a98970; padding: 35px 0; }
+    .empty .big { font-size: 58px; opacity: .58; margin-bottom: 12px; }
+    .empty p { line-height: 1.9; margin: 0; font-size: 14px; }
+    .fortune { display: none; text-align: center; animation: rise .42s ease both; }
+    .fortune.show { display: block; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .number { margin: 19px 0 4px; color: var(--muted); font-size: 13px; letter-spacing: .14em; }
+    .gua-name { margin: 0; font-size: clamp(24px, 5vw, 31px); letter-spacing: .12em; }
+    .gua-symbol { display: flex; flex-direction: column; align-items: center; gap: 5px; margin: 12px 0 9px; min-height: 61px; justify-content: center; }
+    .hex-line { width: 76px; height: 6px; border-radius: 4px; background: var(--red); }
+    .hex-broken { width: 76px; height: 6px; display: flex; justify-content: space-between; }
+    .hex-broken span { width: 32px; height: 6px; border-radius: 4px; background: var(--red); }
+    .trigrams { font-size: 12px; color: var(--muted); letter-spacing: .12em; }
+    .ornament { display: flex; align-items: center; gap: 12px; color: #d19a79; margin: 17px 0; }
+    .ornament::before, .ornament::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+    .section-label { display: inline-block; color: var(--red); background: #f8e5d7; border-radius: 999px; padding: 5px 17px; font-size: 13px; letter-spacing: .12em; margin: 4px 0 9px; }
+    .judgment { font-size: 16px; line-height: 1.9; margin: 0 auto 13px; max-width: 500px; }
+    .interpretation { font-size: 14px; line-height: 1.95; margin: 0 auto; max-width: 500px; color: #71513d; text-align: left; }
+    .advice { margin: 15px 0 0; padding: 12px 14px; border-radius: 12px; background: rgba(247,231,214,.65); color: #855b42; font-size: 13px; line-height: 1.8; text-align: left; }
+    .actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 22px; }
+    .secondary { border: 1px solid #d6ae83; color: #8b5941; background: rgba(255,250,243,.78); padding: 10px 18px; border-radius: 999px; font-size: 13px; }
+    .secondary:active { background: #f4e3d2; }
+    .footnote { text-align: center; margin: 20px auto 0; max-width: 720px; color: #a1846d; font-size: 11px; line-height: 1.8; }
+    .toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 15px); background: #60402f; color: #fff8ef; padding: 10px 17px; border-radius: 999px; font-size: 13px; opacity: 0; pointer-events: none; transition: .2s; z-index: 5; white-space: nowrap; }
+    .toast.show { opacity: 1; transform: translate(-50%,0); }
+    @media (max-width: 700px) {
+      .page { width: min(100% - 22px, 520px); padding-top: 17px; }
+      header { padding-bottom: 17px; }
+      .layout { grid-template-columns: 1fr; gap: 13px; }
+      .draw-panel { min-height: auto; padding: 20px 17px 22px; }
+      .yin-yang { width: 66px; height: 66px; font-size: 39px; margin-bottom: 10px; }
+      .jar { transform: scale(.82); transform-origin: top center; height: 137px; margin-bottom: 1px; }
+      .hint { margin-bottom: 13px; }
+      .result-panel { min-height: 390px; padding: 21px 19px 20px; }
+      .empty { min-height: 240px; }
+      .actions { padding-top: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="seal" aria-hidden="true">☯</div>
+      <h1>一签一缘</h1>
+      <p class="subtitle">易经六十四卦 · 随心一问 · 静候一签</p>
+    </header>
+
+    <section class="layout" aria-label="易经抽签">
+      <div class="panel draw-panel">
+        <div class="yin-yang" aria-hidden="true">☯</div>
+        <div class="jar" aria-hidden="true">
+          <div class="sticks">
+            <i class="stick" style="--r:-12deg"></i><i class="stick" style="--r:-7deg"></i>
+            <i class="stick" style="--r:-3deg"></i><i class="stick" style="--r:0deg"></i>
+            <i class="stick" style="--r:4deg"></i><i class="stick" style="--r:9deg"></i>
+            <i class="stick" style="--r:13deg"></i>
+          </div>
+          <div class="jar-body"><div class="jar-mark">☯</div></div>
+        </div>
+        <p class="hint">心中默念所问之事，轻轻一点，<br>让这一卦陪你看看眼前的路。</p>
+        <button class="primary" id="drawBtn" type="button">✦　开始抽签　✦</button>
+      </div>
+
+      <div class="panel result-panel" aria-live="polite">
+        <div class="ribbon">抽中卦象</div>
+        <div class="empty" id="emptyState">
+          <div>
+            <div class="big" aria-hidden="true">❀</div>
+            <p>签未动，心先静。<br>准备好时，点击左侧按钮抽取一卦。</p>
+          </div>
+        </div>
+        <article class="fortune" id="fortune">
+          <p class="number" id="guaNumber"></p>
+          <h2 class="gua-name" id="guaName"></h2>
+          <div class="gua-symbol" id="guaSymbol" aria-label="卦象"></div>
+          <div class="trigrams" id="trigrams"></div>
+          <div class="ornament" aria-hidden="true">✿</div>
+          <div class="section-label">卦辞</div>
+          <p class="judgment" id="judgment"></p>
+          <div class="section-label">解签</div>
+          <p class="interpretation" id="interpretation"></p>
+          <p class="advice" id="advice"></p>
+        </article>
+        <div class="actions">
+          <button class="secondary" id="againBtn" type="button" hidden>↻　再抽一卦</button>
+          <button class="secondary" id="copyBtn" type="button" hidden>▢　复制签文</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="footnote">—— 一卦一念，借古人的智慧照见当下 ——<br>本小游戏为传统文化体验与自我思考参考，不构成对现实结果的预测或决策依据。</p>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+  (() => {
+    "use strict";
+    const guaData = [
+      ["乾为天","乾上乾下","乾：元亨利贞。","象征刚健、创造与开拓。眼下适合主动承担、明确方向，以实力和行动打开局面。","运势：偏吉。宜积极进取，也要记得刚柔并济，避免过于强势。"],
+      ["坤为地","坤上坤下","坤：元亨，利牝马之贞。","象征包容、承载与顺势。先稳住基础，耐心配合时势，厚积薄发比急于争先更有利。","运势：平中向吉。宜踏实、守信、蓄力，不必争一时之先。"],
+      ["水雷屯","坎上震下","屯：元亨利贞，勿用有攸往，利建侯。","象征万事初生时的艰难。开头可能杂乱，先理清资源与步骤，找到可靠的伙伴，再逐步推进。","运势：先难后易。宜打基础、求助协作，不宜贸然求快。"],
+      ["山水蒙","艮上坎下","蒙：亨。匪我求童蒙，童蒙求我。","象征启蒙与学习。暂时看不清并不可怕，关键是保持谦逊，向真正懂行的人请教，建立清晰方法。","运势：平。宜学习、求教、厘清规则，忌自以为是。"],
+      ["水天需","坎上乾下","需：有孚，光亨，贞吉。利涉大川。","象征等待时机。条件尚未成熟时，不妨先准备、观察、积累；耐心不是停滞，而是为行动蓄势。","运势：守候有利。宜准备与等待，时机来到再果断行动。"],
+      ["天水讼","乾上坎下","讼：有孚，窒惕，中吉，终凶。","象征争议与分歧。立场不同容易僵持，先厘清事实和底线，能协商就不要把事情推向对抗。","运势：有阻。宜沟通、留证、求同存异，避免意气之争。"],
+      ["地水师","坤上坎下","师：贞，丈人吉，无咎。","象征组织、纪律与担当。复杂任务需要明确分工和可靠的带领者，按计划执行比单打独斗更有效。","运势：稳中有责。宜团队合作、遵守秩序，谨慎选择领导与伙伴。"],
+      ["水地比","坎上坤下","比：吉。原筮，元永贞，无咎。","象征亲近、结盟与互助。值得建立真诚而稳定的关系，选择价值观相近的人，彼此支持才能走得长远。","运势：偏吉。宜合作、联络感情，也要看清彼此是否真诚。"],
+      ["风天小畜","巽上乾下","小畜：亨。密云不雨，自我西郊。","象征小有积蓄、尚待突破。眼下进展可能不大，但细节正在累积；先修整计划，不必强求立刻见效。","运势：小吉。宜积累、打磨、控制节奏，暂缓大动作。"],
+      ["天泽履","乾上兑下","履：履虎尾，不咥人，亨。","象征谨慎行事、知礼守度。面对强势环境或微妙关系，保持分寸、尊重规则，稳稳走好每一步。","运势：谨慎可通。宜守规矩、讲分寸，切勿轻率冒进。"],
+      ["地天泰","坤上乾下","泰：小往大来，吉亨。","象征通达、和谐与上下相通。内外条件较协调，适合推动合作、修复关系、落实计划，把好势头转化为成果。","运势：大吉之象。宜沟通合作、把握顺势，同时居安思危。"],
+      ["天地否","乾上坤下","否：否之匪人，不利君子贞，大往小来。","象征闭塞与不顺。沟通不畅、条件不合时，硬推容易消耗；先守住原则，减少无效投入，等待转机。","运势：暂时受阻。宜收敛、整理、守正，不宜强求。"],
+      ["天火同人","乾上离下","同人：同人于野，亨。利涉大川，利君子贞。","象征志同道合。把目标说清楚，主动寻找理念相合的伙伴，公开坦诚的合作更容易成事。","运势：偏吉。宜结识同道、公开协作，避免小圈子与偏私。"],
+      ["火天大有","离上乾下","大有：元亨。","象征丰盛与收获。手中已有不错的资源或机会，关键在于善用成果、保持谦和，让所得发挥更大价值。","运势：大吉。宜把握机会、分享成果，切忌骄满挥霍。"],
+      ["地山谦","坤上艮下","谦：亨，君子有终。","象征谦逊与有度。真正的实力不必处处张扬，放低姿态、尊重他人，反而更容易获得支持与长久认可。","运势：吉。宜谦和务实、功成不居，低调中稳步前进。"],
+      ["雷地豫","震上坤下","豫：利建侯行师。","象征愉悦、鼓舞与准备。气氛渐好，适合凝聚人心、安排计划；快乐之余也要留意节制，避免只顾享受。","运势：偏吉。宜鼓舞士气、提前筹划，忌松懈与沉迷安逸。"],
+      ["泽雷随","兑上震下","随：元亨利贞，无咎。","象征顺应与选择。灵活调整方向并非没有主见，重要的是辨明什么值得跟随，不盲从、不固执。","运势：平中向吉。宜顺势调整、择善而从，保持自己的判断。"],
+      ["山风蛊","艮上巽下","蛊：元亨，利涉大川。先甲三日，后甲三日。","象征整顿积弊、处理旧问题。眼前的麻烦可能积累已久，适合追根溯源，制定改进方案并持续落实。","运势：先整后顺。宜修复、改革、清理遗留问题，不要拖延。"],
+      ["地泽临","坤上兑下","临：元亨利贞。至于八月有凶。","象征亲临、关注与成长。机会正在靠近，主动了解情况、给予支持，会让事情向好的方向发展；也要预留变化空间。","运势：渐入佳境。宜主动跟进、关怀他人，同时保持长远眼光。"],
+      ["风地观","巽上坤下","观：盥而不荐，有孚颙若。","象征观察、审视与示范。先不要急着下结论，站远一点看全局，也检视自己的言行，答案会逐渐清晰。","运势：宜观察。适合调研、复盘、审慎判断，暂不宜仓促表态。"],
+      ["火雷噬嗑","离上震下","噬嗑：亨。利用狱。","象征排除障碍、明辨是非。遇到卡点要正面处理，依据规则厘清责任，问题解决后才能恢复顺畅。","运势：有阻可解。宜果断处理关键问题、依法依规，避免含糊拖延。"],
+      ["山火贲","艮上离下","贲：亨。小利有攸往。","象征修饰、美感与礼仪。适度整理形象、表达和细节会加分，但外在形式应服务于真实内容，不可本末倒置。","运势：小吉。宜改善呈现、注重细节，内在实力仍是根本。"],
+      ["山地剥","艮上坤下","剥：不利有攸往。","象征剥落与减损。旧有结构可能正在松动，此时不宜硬撑扩张；先减少损耗、保留核心，等待重新生长。","运势：偏低。宜止损、守成、简化事务，避免冒险投资或冲动决定。"],
+      ["地雷复","坤上震下","复：亨。出入无疾，朋来无咎。","象征复苏与回归。低潮之后出现新的起点，适合重新开始、修正方向；小步持续，比一口气求成更可靠。","运势：转机渐现。宜重启计划、修复关系、循序渐进。"],
+      ["天雷无妄","乾上震下","无妄：元亨利贞。其匪正有眚，不利有攸往。","象征真实、不妄为。守住诚实与初心，不为短期利益走捷径；顺其自然并不等于放任，而是行动端正。","运势：守正则吉。宜诚实、自然、按原则办事，忌投机取巧。"],
+      ["山天大畜","艮上乾下","大畜：利贞。不家食吉，利涉大川。","象征积蓄力量与涵养德行。现在适合学习、储备、沉淀实力；真正的突破来自长期准备，而非一时冲动。","运势：蓄势待发。宜学习储备、规划长线，等待能力与时机相合。"],
+      ["山雷颐","艮上震下","颐：贞吉。观颐，自求口实。","象征养护与自我管理。留意自己摄取什么、表达什么、依靠什么；照顾好身心与日常习惯，才能持续成长。","运势：平。宜规律生活、谨慎言语、选择有益的人事物。"],
+      ["泽风大过","兑上巽下","大过：栋桡，利有攸往，亨。","象征压力过重、需要非常之举。承担已接近极限时，要及时调整结构、寻求支援，不能只靠硬扛。","运势：有挑战。宜减负、调整架构、果断处理核心问题，避免逞强。"],
+      ["坎为水","坎上坎下","习坎：有孚，维心亨，行有尚。","象征险阻与反复考验。困难可能不止一处，保持清醒和诚信，逐个识别风险、按步骤通过，不要被情绪淹没。","运势：偏谨慎。宜稳住心态、做好预案、求助可靠之人，不冒险。"],
+      ["离为火","离上离下","离：利贞，亨。畜牝牛，吉。","象征光明、依附与洞察。看清真正重要的目标，并与可靠的人或资源建立良性连接；明亮也需要稳定的根基。","运势：偏吉。宜清晰表达、专注专业、保持独立判断。"],
+      ["泽山咸","兑上艮下","咸：亨，利贞，取女吉。","象征感应、吸引与真诚交流。关系中的回应来自彼此感受，放下刻意操控，以尊重和真心建立连接。","运势：感情与合作皆有可为。宜真诚沟通、互相尊重，不宜勉强。"],
+      ["雷风恒","震上巽下","恒：亨，无咎，利贞，利有攸往。","象征恒久与持续。长期目标需要稳定节奏，保持原则也允许方法调整；持续做对的事，时间会带来积累。","运势：稳中向好。宜坚持、守信、建立长期机制，避免三分钟热度。"],
+      ["天山遁","乾上艮下","遁：亨，小利贞。","象征退让与避开锋芒。暂时后退不是失败，而是保存实力、避开无谓消耗；选择合适距离，才能重新掌握主动。","运势：宜退守。适合暂缓冲突、抽身整理，不宜硬碰硬。"],
+      ["雷天大壮","震上乾下","大壮：利贞。","象征力量增长。能力和声势正在增强，但越有力量越要守规则、控制冲动，让行动有方向而非只求强势。","运势：有力可为。宜积极推进但保持克制，避免逞强越界。"],
+      ["火地晋","离上坤下","晋：康侯用锡马蕃庶，昼日三接。","象征上升、进展与被看见。努力有机会得到认可，保持清楚的成果和稳健的表现，逐步扩大影响。","运势：吉。宜展示实力、争取机会，也要持续提升自己。"],
+      ["地火明夷","坤上离下","明夷：利艰贞。","象征光明暂被遮蔽。环境不利时先保护自己的判断与热情，不必急着证明自己；保存实力，等待合适时机。","运势：暂时低调。宜谨慎自保、减少锋芒，守住底线与希望。"],
+      ["风火家人","巽上离下","家人：利女贞。","象征家庭、内部秩序与各安其位。关系需要清晰的责任、温和的沟通和稳定的日常，先把身边的小事做好。","运势：平中向吉。宜经营家庭与团队、明确分工、以诚相待。"],
+      ["火泽睽","离上兑下","睽：小事吉。","象征差异、分歧与各有立场。未必需要所有人想法一致，先寻找共同的小目标，以尊重差异代替强行说服。","运势：有分歧但可缓和。宜求同存异，从小处合作。"],
+      ["水山蹇","坎上艮下","蹇：利西南，不利东北。利见大人，贞吉。","象征前路艰难。遇到阻碍时先停下来辨认地形，借助经验丰富的人，调整路线往往比硬闯更有效。","运势：有阻。宜求助、绕开难点、重新规划，不宜孤军深入。"],
+      ["雷水解","震上坎下","解：利西南。无所往，其来复吉；有攸往，夙吉。","象征解除压力、化解纠结。问题有机会松动，及时沟通、处理积压事项，让紧张局面逐步恢复轻松。","运势：转好。宜化解矛盾、清理旧事、把握解决问题的窗口。"],
+      ["山泽损","艮上兑下","损：有孚，元吉，无咎，可贞，利有攸往。","象征减法与取舍。适度放下一些消耗，才能把资源留给真正重要的事；减少不必要的欲望，反而更接近目标。","运势：先减后得。宜精简、节制、聚焦重点，避免盲目扩张。"],
+      ["风雷益","巽上震下","益：利有攸往，利涉大川。","象征增益、助力与成长。主动改善、分享资源、帮助彼此，会形成正向循环；有机会时也要付诸行动。","运势：大吉。宜学习、合作、行动与分享，善用增长的机会。"],
+      ["泽天夬","兑上乾下","夬：扬于王庭，孚号，有厉。告自邑，不利即戎，利有攸往。","象征决断与去除积弊。该面对的问题不能无限拖延，但处理时要公开、理性、有步骤，避免情绪化对抗。","运势：需要决断。宜讲清原则、及时处理，避免冲动或树敌。"],
+      ["天风姤","乾上巽下","姤：女壮，勿用取女。","象征不期而遇与突然出现的机会。新的人事物可能带来影响，先观察其本质与边界，不要因一时吸引就仓促投入。","运势：变化突来。宜保持清醒、审慎评估，不轻率承诺。"],
+      ["泽地萃","兑上坤下","萃：亨。王假有庙，利见大人，亨，利贞。","象征聚集、汇合与凝聚。人心和资源汇聚时，明确共同目标与规则，建立可信任的核心，才能把热闹变成成果。","运势：偏吉。宜聚合资源、参与团队、明确共同目标。"],
+      ["地风升","坤上巽下","升：元亨。用见大人，勿恤，南征吉。","象征稳步上升。成长往往是逐级累积，保持谦逊、主动争取指导，持续投入便能看到进步。","运势：渐进之吉。宜进修、晋升、长期耕耘，不急于一步登天。"],
+      ["泽水困","兑上坎下","困：亨，贞，大人吉，无咎。有言不信。","象征受困与资源受限。暂时不被理解或支持时，先稳住内在，不必用过多言语证明；寻找实际可行的突破口。","运势：暂困。宜节省资源、守住信念、等待援手，不作无谓争辩。"],
+      ["水风井","坎上巽下","井：改邑不改井，无丧无得。往来井井。","象征稳定的源泉与长期价值。把基本功、专业能力和可持续的支持系统维护好，别人也会因此受益。","运势：平稳。宜修炼基本功、维护长期资源，勿忽视日常积累。"],
+      ["泽火革","兑上离下","革：己日乃孚。元亨利贞，悔亡。","象征变革与更新。改变需要时机、共识和清晰理由；准备充分后果断更新，旧问题才有机会真正解决。","运势：变化之象。宜先准备、再改革，取得共识后坚定执行。"],
+      ["火风鼎","离上巽下","鼎：元吉，亨。","象征更新、滋养与成就。把零散资源整合成有价值的成果，重视专业、制度与传承，能够建立更稳固的局面。","运势：吉。宜创新、整合资源、建立长期成果，保持责任感。"],
+      ["震为雷","震上震下","震：亨。震来虩虩，笑言哑哑。震惊百里，不丧匕鬯。","象征震动、警醒与突发变化。意外可能让人一惊，但沉住气、守好核心事务，就能在变化中恢复秩序。","运势：有变动。宜保持镇定、做好准备，切勿惊慌失措。"],
+      ["艮为山","艮上艮下","艮：艮其背，不获其身；行其庭，不见其人，无咎。","象征停止、界限与静定。知道何时停下同样重要，给自己留出安静空间，分清可控与不可控之事。","运势：宜静。适合休整、止争、设立边界，不宜勉强推进。"],
+      ["风山渐","巽上艮下","渐：女归吉，利贞。","象征循序渐进。关系、事业或计划都需要自然生长，按阶段推进、重视承诺，慢一点反而更稳。","运势：渐进之吉。宜长期规划、稳步发展，忌急于求成。"],
+      ["雷泽归妹","震上兑下","归妹：征凶，无攸利。","象征关系与安排尚未成熟。面对诱人的选择，先确认时机、责任和彼此期待是否匹配，不要仓促进入不对等局面。","运势：宜谨慎。先厘清条件与承诺，不宜因一时冲动做重大决定。"],
+      ["雷火丰","震上离下","丰：亨，王假之。勿忧，宜日中。","象征丰盛、光大与高峰。机会和关注度可能来到，趁势把事情做好，同时记得盛极思变，提前安排后续。","运势：旺盛。宜把握当下、充分发挥，也要为变化预留余地。"],
+      ["火山旅","离上艮下","旅：小亨，旅贞吉。","象征旅居、暂时与适应。身处陌生环境时，保持礼貌、轻装前行、遵守当地规则，先安顿好自己。","运势：平中有进。宜灵活适应、谨慎理财、保持低调。"],
+      ["巽为风","巽上巽下","巽：小亨，利有攸往，利见大人。","象征柔顺、渗透与沟通。温和而持续的影响比强硬施压更有效，耐心表达、逐步推进，能让事情慢慢打开。","运势：渐入佳境。宜沟通、协调、持续行动，避免反复摇摆。"],
+      ["兑为泽","兑上兑下","兑：亨，利贞。","象征喜悦、交流与分享。坦诚愉快的沟通能带来支持，但承诺要落到实处，避免只说好听的话。","运势：偏吉。宜交流、合作、分享喜悦，谨慎言而有信。"],
+      ["风水涣","巽上坎下","涣：亨。王假有庙，利涉大川，利贞。","象征消散、疏通与重新凝聚。僵局有机会被打开，先化解隔阂，再建立新的共识与秩序。","运势：先散后聚。宜疏通沟通、化解误会、重建团队信任。"],
+      ["水泽节","坎上兑下","节：亨。苦节不可贞。","象征节制、边界与适度。清晰的规则能保护精力和资源，但限制也要合理；过度苛刻反而难以持久。","运势：平中向吉。宜设定界限、量入为出，避免过度压抑。"],
+      ["风泽中孚","巽上兑下","中孚：豚鱼吉，利涉大川，利贞。","象征诚信、信任与由衷。真诚能建立深层连接，言行一致、兑现承诺，困难时期也更容易得到理解。","运势：吉。宜坦诚相待、守信履约，以真心建立合作。"],
+      ["雷山小过","震上艮下","小过：亨，利贞。可小事，不可大事。","象征小幅越界与谨慎修正。眼下适合处理细节、做小调整，不适合贸然承担过大的目标或风险。","运势：小事可成。宜谨慎细致、量力而行，不宜大举冒进。"],
+      ["水火既济","坎上离下","既济：亨小，利贞。初吉终乱。","象征事情已经完成、阶段性成功。成果值得珍惜，但完成并非终点，及时检查细节、维护秩序，避免松懈。","运势：先吉后需谨慎。宜巩固成果、检查收尾，防止因大意生变。"],
+      ["火水未济","离上坎下","未济：亨。小狐汔济，濡其尾，无攸利。","象征尚未完成、仍有转机。现在还差最后几步，别因接近终点就放松；重新检查条件，耐心完成收尾。","运势：尚在途中。宜复核、调整、坚持到底，不宜半途松懈。"]
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    let drawBag = [];
+    let current = null;
+    let toastTimer = null;
+
+    function refillBag() {
+      drawBag = Array.from({ length: 64 }, (_, i) => i);
+      for (let i = drawBag.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [drawBag[i], drawBag[j]] = [drawBag[j], drawBag[i]];
+      }
+    }
+    function showToast(message) {
+      const el = $("toast");
+      el.textContent = message;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+    }
+    function renderHexagram(trigramText) {
+      const patterns = {
+        "乾": [1, 1, 1], "兑": [1, 1, 0], "离": [1, 0, 1],
+        "震": [1, 0, 0], "巽": [0, 1, 1], "坎": [0, 1, 0],
+        "艮": [0, 0, 1], "坤": [0, 0, 0]
+      };
+      const match = trigramText.match(/^(.+)上(.+)下$/);
+      const el = $("guaSymbol");
+      el.replaceChildren();
+      if (!match || !patterns[match[1]] || !patterns[match[2]]) {
+        el.textContent = "☯";
+        return;
+      }
+      const bottomToTop = [...patterns[match[2]], ...patterns[match[1]]];
+      bottomToTop.reverse().forEach((yang) => {
+        const line = document.createElement("div");
+        if (yang) {
+          line.className = "hex-line";
+        } else {
+          line.className = "hex-broken";
+          line.append(document.createElement("span"), document.createElement("span"));
+        }
+        el.appendChild(line);
+      });
+      el.setAttribute("aria-label", "六爻卦象");
+    }
+    function draw() {
+      if (drawBag.length === 0) refillBag();
+      const index = drawBag.pop();
+      const item = guaData[index];
+      current = { index, item };
+      $("emptyState").hidden = true;
+      $("fortune").classList.remove("show");
+      $("guaNumber").textContent = `第 ${index + 1} 卦`;
+      $("guaName").textContent = item[0];
+      renderHexagram(item[1]);
+      $("trigrams").textContent = item[1];
+      $("judgment").textContent = item[2];
+      $("interpretation").textContent = item[3];
+      $("advice").textContent = item[4];
+      $("fortune").classList.add("show");
+      $("againBtn").hidden = false;
+      $("copyBtn").hidden = false;
+      $("drawBtn").textContent = "✦　再抽一签　✦";
+      if (drawBag.length === 0) showToast("六十四卦已抽完，下一签将重新开始");
+    }
+    function copyText() {
+      if (!current) return;
+      const { index, item } = current;
+      const text = `一签一缘 · 易经六十四卦\n第${index + 1}卦 ${item[0]}\n${item[1]}\n卦辞：${item[2]}\n解签：${item[3]}\n提示：${item[4]}\n\n仅作传统文化体验与自我思考参考。`;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast("签文已复制")).catch(() => fallbackCopy(text));
+      } else fallbackCopy(text);
+    }
+    function fallbackCopy(text) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand("copy");
+        showToast("签文已复制");
+      } catch (_) {
+        showToast("复制未成功，请手动选择签文");
+      }
+      area.remove();
+    }
+    $("drawBtn").addEventListener("click", draw);
+    $("againBtn").addEventListener("click", draw);
+    $("copyBtn").addEventListener("click", copyText);
+    refillBag();
+  })();
+  </script>
+</body>
+</html>
